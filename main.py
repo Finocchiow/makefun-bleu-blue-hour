@@ -23,9 +23,13 @@ def main() -> None:
     # Gate: UTF-8 text of 1 to 800 characters.
     assert 1 <= len(text) <= 800, len(text)
     # Formula sanity: 1.50 g oils + 8.5 g alcohol = 10 g at 15%.
-    oils = 0.30 + 0.20 + 0.10 + 0.20 + 0.35 + 0.25 + 0.10
+    base = 0.30 + 0.20 + 0.10        # cedarwood, sandalwood, incense
+    heart = 0.20                     # ginger
+    top = 0.35 + 0.25 + 0.10         # grapefruit, lemon, mint
+    oils = base + heart + top
     assert abs(oils - 1.50) < 1e-9
     assert abs(oils + 8.5 - 10.0) < 1e-9
+    assert abs(oils / 10.0 - 0.15) < 1e-9
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as fh:
         fh.write(text)
